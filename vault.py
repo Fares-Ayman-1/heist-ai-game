@@ -17,11 +17,7 @@ class VaultLock:
         self.nodes = 0          # how many game states the last search looked at
 
     def actions(self, pins):
-        moves = []
-        for n in [1, 2, 3]:
-            if n <= pins:
-                moves.append(n)
-        return moves
+        return [n for n in [1, 2, 3] if n <= pins]     # push 1, 2 or 3 pins, but not more than are left
 
     #________________________________________________________________________________________________________
     # Minimax
@@ -88,17 +84,13 @@ class VaultLock:
 
 def play_vault():
     # returns True if you open the vault
-    lines = [
-        "",
-        "LEVEL 8 (BONUS): VAULT LOCK",
-        "The vault's lock has 13 pins. You and the security AI take turns pushing",
-        "1, 2 or 3 pins. Whoever pushes the LAST pin wins. You go first.",
-        "The AI plays minimax with alpha-beta pruning (Lecture 5): it looks at every",
-        "possible game to the end, so it never makes a mistake. Can you still beat it?",
-        "",
-    ]
-    for line in lines:
-        print("  " + line)
+    print()
+    print("  LEVEL 8 (BONUS): VAULT LOCK")
+    print("  The vault's lock has 13 pins. You and the security AI take turns pushing")
+    print("  1, 2 or 3 pins. Whoever pushes the LAST pin wins. You go first.")
+    print("  The AI plays minimax with alpha-beta pruning (Lecture 5): it looks at every")
+    print("  possible game to the end, so it never makes a mistake. Can you still beat it?")
+    print()
     lock = VaultLock()
     pins = 13
     while True:
@@ -107,22 +99,21 @@ def play_vault():
         if answer == [] or answer[0] not in ["1", "2", "3"] or int(answer[0]) > pins:
             print("  Type 1, 2 or 3 (not more than the pins left).")
             continue
-        pins = pins - int(answer[0])
+        pins -= int(answer[0])
         if pins == 0:
             print("  You pushed the last pin. CLICK... the vault OPENS!")
             return True
         value, move = lock.minimax_search(pins)
         full = lock.nodes
-        value2, move2 = lock.alpha_beta_search(pins)
-        pruned = lock.nodes
+        value, move2 = lock.alpha_beta_search(pins)
         print("  Pins left:", pins, "  " + "|" * pins)
-        print(f"  The AI pushes {move2}.  Minimax looked at {full} game states, alpha-beta at only {pruned},")
+        print(f"  The AI pushes {move2}.  Minimax looked at {full} game states, alpha-beta at only {lock.nodes},")
         print(f"  and both chose the same move ({move} and {move2}).")
-        if value2 == 1:
+        if value == 1:
             print("  The AI's minimax value is +1: it is sure to win from here.")
         else:
             print("  The AI's minimax value is -1: it loses if you keep playing perfectly.")
-        pins = pins - move2
+        pins -= move2
         if pins == 0:
             print("  The AI pushed the last pin. ALARM! The vault stays locked.")
             return False

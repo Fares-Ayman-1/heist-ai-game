@@ -51,7 +51,7 @@ Each level gives up to 3 stars: escape with the diamond, never be seen, and fini
 
 ## Code
 
-The course rule was that the game may only use what the lab sections teach: basic Python, the `Graph` class with BFS and DFS, and UCS. No libraries are imported. Greedy and A* are the lab's UCS loop with a different sort key; depth-limited search and iterative deepening are the lab's DFS loop with a depth limit.
+The course rule was that the game may only use what the lab sections teach: basic Python, the `Graph` class with BFS and DFS, and UCS. No libraries are imported. BFS, DFS, UCS, Greedy and A* share one search loop: only `pop()` or `pop(0)` and the sort key change (Greedy sorts by h, A* by g + h). Depth-limited search and iterative deepening are the DFS loop with a depth limit.
 
 | File | What it holds |
 |---|---|
