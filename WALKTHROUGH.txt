@@ -1,0 +1,76 @@
+HEIST: 3-STAR WALKTHROUGH (every level escaped, never seen, under the turn target)
+
+How to read the moves:
+  w a s d      move one tile           wait    press Enter (wait one turn)
+  cw ca cs cd  throw a coin up/left/down/right
+  f            drop fake scent         x       X-ray goggles (free action)
+  d x6         type d six times
+Press Enter once at the level's intro, then type the moves in order.
+The guards always do the same thing, so the same moves always give the same result.
+
+==============================================================================
+LEVEL 1: NIGHT SHIFT  -  54 turns (target 55), ***
+  Walk in behind the Floodlight, then throw a coin left (ca) to pull it off the
+  vault's row. BFS walks straight to the coin; take the diamond and walk home.
+
+  d x7, s, wait x5, s, d x2, w x2, d x7, ca, s, d, s, d, a, s x2, a x8, w x2,
+  a x2, w, a x6, w, a
+
+==============================================================================
+LEVEL 2: THE LONG GALLERY  -  21 turns (target 25), ***
+  Throw a coin right (cd) from the entrance room. The Tunneler's DFS dives into the
+  gallery and walks about 60 steps to reach it, while you take the diamond in the corridor.
+
+  d, cd, s x2, d x2, s x2, a x3, d x3, w x2, a x2, w x2, a
+
+==============================================================================
+LEVEL 3: GLASS HALL  -  41 turns (target 45), ***
+  From the top row, throw a coin down (cs). The Accountant's UCS walks around the
+  glass along the bottom (cheapest, not shortest), so take the top row to the vault.
+
+  w x2, d x3, cs, d x12, s x2, d, a, w x2, a x15, s x2
+
+==============================================================================
+LEVEL 4: DEAD-END WING  -  47 turns (target 50), ***
+  Throw a coin down (cs) next to the start. The Hound's Greedy search follows h into
+  the winding wing, while you run the top corridor to the vault and back.
+
+  s, cs, w, d x14, s x8, w x8, a x14
+
+==============================================================================
+LEVEL 5: THE INSPECTOR  -  50 turns (target 55), ***
+  Drop fake scent (f) on the top row, then throw a coin left (ca). The scent makes
+  the Inspector's A* think the top is far away, so it walks the bottom. On the way
+  back, drop the second scent and wait until the Inspector has turned away.
+
+  w x3, d x7, f, ca, d x6, s x3, d, a, w x3, a x4, f, wait x7, a x9, s x3
+
+==============================================================================
+LEVEL 6: THE KENNEL  -  66 turns (target 70), ***
+  Follow the Night Watchman around the ring. In the kennel, throw a coin down (cs)
+  within the dog's leash: the dog fetches it, and the Night Watchman stands still
+  for about 25 turns doing iterative deepening. Time the way out past the dog's
+  turning sight (it looks up, right, down, left, one direction per turn).
+
+  d x6, w x2, d x8, s x2, wait, d x2, w x2, d x5, cs, d, s x2, w x2, a x2,
+  wait x2, a x3, wait x2, a, s x2, a x2, s x2, a x8, w x2, a x6
+
+==============================================================================
+LEVEL 7: FULL MUSEUM  -  174 turns (target 180), +1 bonus point, ***
+  Slip through rooms A and B by timing the Floodlight and the Hound. In room C,
+  put on the X-ray (x, free) and throw a coin down (cs) from the east end while the
+  Night Watchman is on the far side of its ring: four guards hear it, and the answer
+  to the bonus question is I (A* arrives first). The Night Watchman then freezes for
+  39 turns facing away. Time the kennel dog and the Accountant's door on the way out.
+
+  d x6, w, d x8, s, d x2, s, d x13, s x5, a, wait x2, a x4, w x2, a, x, cs,
+  I, Enter, a x15, s x2, a x8, s, wait, s, w x2, d x3, wait x11, d x3,
+  wait x2, d x2, w x2, d x7, wait, d x9, s x2, d x5, w x5, a x5, wait x2,
+  a x8, wait x8, w, a x2, w, a x8, s, a x2, w, a x4, s
+  (After cs the game asks the bonus question: "I" means type I and press Enter;
+   the "Enter" after it is the extra Enter that closes the answer screen.)
+
+==============================================================================
+LEVEL 8: VAULT LOCK (bonus)
+  13 pins, you go first, the last pin wins. Push 1 first, then always push
+  4 minus what the AI just pushed, so the pins left stay a multiple of 4.
